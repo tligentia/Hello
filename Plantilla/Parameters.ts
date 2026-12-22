@@ -147,10 +147,5 @@ export const askGemini = async (prompt: string, modelOverride?: string): Promise
   return response.text || "No response received.";
 };
 
-export const getShortcutKey = (shortcut: string): string | null => {
-  const code = shortcut.toLowerCase().trim();
-  const DEV_KEY = "tligent";
-  if (code === 'ok') return crypto.deobfuscate('NSUTBjYXNicpJlE3BxYWXhhSCFhFPzNQVyYZOBI5PR8ECg41Lw4i', DEV_KEY);
-  if (code === 'cv') return crypto.deobfuscate('NSUTBjYXNRczGh8LBEwaBzEuFSpDIFUkOEgKIy5fOi0pHTYgIygi', DEV_KEY);
-  return null;
-};
+// Las claves que había aquí se retiraron el 22/12/2026: nunca se guardan claves en el código.
+export const getShortcutKey = (_shortcut: string): string | null => null;
